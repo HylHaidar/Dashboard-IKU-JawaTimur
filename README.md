@@ -298,6 +298,7 @@ Transparansi soal keterbatasan data adalah bagian dari standar analisis proyek i
 
 ## Kontak
 
-**Diskominfo Provinsi Jawa Timur**
+**Hilmi Haidar Anwar**
+Peserta Magang, Diskominfo Provinsi Jawa Timur
 
-Dashboard ini dikembangkan sebagai bagian dari inisiatif **Satu Data Jatim** untuk mendukung pengambilan keputusan berbasis data di bidang kualitas udara.
+Repository: [github.com/HylHaidar/Dashboard-IKU-JawaTimur](https://github.com/HylHaidar/Dashboard-IKU-JawaTimur)
