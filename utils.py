@@ -6,28 +6,71 @@ def get_theme():
 def get_iku_colors():
     return config.KATEGORI_IKU_WARNA
 
-# ============================================================
 def apply_style():
     t = get_theme()
     st.markdown(f"""
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
 html, body, [class*="css"] {{ font-family: {config.FONT}; color: {t['text']}; }}
 .stApp {{ background: {t['bg']} !important; }}
-section[data-testid="stSidebar"] {{ background: {t['bg_card']} !important; border-right: 1px solid {t['border']}; }}
-section[data-testid="stSidebar"] * {{ color: {t['text']} !important; }}
-section[data-testid="stSidebar"] nav a:hover {{ background: {t['primary_light']} !important; }}
-section[data-testid="stSidebar"] nav a[aria-current="page"] {{ background: {t['primary_light']} !important; font-weight: 700 !important; }}
-.block-container {{ padding-top: 1.2rem; padding-bottom: 2rem; max-width: 1280px; }}
-h1,h2,h3 {{ font-weight: 800; letter-spacing: -0.02em; }}
+
+/* ── TRANSFORM SIDEBAR INTO TOP NAV ── */
+section[data-testid="stSidebar"] {{
+    position: fixed !important; top: 0 !important; left: 0 !important; right: 0 !important;
+    width: 100% !important; height: 56px !important; z-index: 999 !important;
+    background: {t['nav_bg']} !important; border-right: none !important;
+    border-bottom: 1px solid rgba(255,255,255,0.08) !important;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.12) !important;
+    transition: none !important; transform: none !important;
+}}
+section[data-testid="stSidebar"] div[data-testid="stSidebarNav"] {{
+    display: flex !important; flex-direction: row !important; align-items: center !important;
+    height: 56px !important; max-height: 56px !important; padding: 0 24px !important;
+    overflow-x: auto !important; overflow-y: hidden !important;
+    gap: 2px !important;
+}}
+section[data-testid="stSidebar"] div[data-testid="stSidebarNav"] ul {{
+    display: flex !important; flex-direction: row !important; gap: 2px !important; margin: 0 !important; padding: 0 !important;
+}}
+section[data-testid="stSidebar"] div[data-testid="stSidebarNav"] li {{
+    list-style: none !important; margin: 0 !important;
+}}
+section[data-testid="stSidebar"] a {{
+    display: inline-flex !important; align-items: center !important; gap: 6px !important;
+    padding: 6px 14px !important; border-radius: 8px !important; margin: 0 !important;
+    font-size: 13px !important; font-weight: 500 !important;
+    color: rgba(255,255,255,0.80) !important; text-decoration: none !important;
+    white-space: nowrap !important; transition: all 0.15s !important;
+}}
+section[data-testid="stSidebar"] a:hover {{
+    background: {t['nav_hover']} !important; color: #fff !important;
+}}
+section[data-testid="stSidebar"] a[aria-current="page"] {{
+    background: {t['nav_active']} !important; color: #fff !important; font-weight: 600 !important;
+}}
+
+/* Hide sidebar header, collapse button, footer */
+section[data-testid="stSidebar"] [data-testid="stSidebarCollapsedControl"] {{ display: none !important; }}
+section[data-testid="stSidebar"] [data-testid="stSidebarHeader"] {{ display: none !important; }}
+[data-testid="collapsedControl"] {{ display: none !important; }}
+
+/* Push content down to make space for nav */
+.stApp > header {{ display: none !important; }}
+.block-container {{ padding-top: 72px !important; padding-bottom: 2rem; max-width: 1280px; }}
+
+h1 {{ font-size: 26px; font-weight: 800; letter-spacing: -0.02em; }}
+h2 {{ font-size: 20px; font-weight: 700; letter-spacing: -0.01em; }}
+h3 {{ font-size: 16px; font-weight: 600; }}
 hr {{ border-color: {t['border']}; }}
 
+/* ── CARDS ── */
 div[data-testid="stVerticalBlockBorderWrapper"] {{
     background: {t['bg_card']}; border: 1px solid {t['border']}; border-radius: 16px;
     box-shadow: 0 1px 3px rgba(0,0,0,0.04); padding: 20px 22px !important; margin-bottom: 16px;
     transition: box-shadow 0.2s ease;
 }}
-div[data-testid="stVerticalBlockBorderWrapper"]:hover {{ box-shadow: 0 4px 16px rgba(79,110,247,0.08); }}
+div[data-testid="stVerticalBlockBorderWrapper"]:hover {{ box-shadow: 0 4px 16px rgba(37,99,235,0.08); }}
 div[data-testid="stVerticalBlockBorderWrapper"] div[data-testid="stVerticalBlockBorderWrapper"] {{
     box-shadow: none !important; margin-bottom: 0; transform: none;
 }}
@@ -37,37 +80,33 @@ div[data-testid="stMetric"] {{
     padding: 22px 20px; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,0.04);
     transition: box-shadow 0.2s ease;
 }}
-div[data-testid="stMetric"]:hover {{ box-shadow: 0 4px 16px rgba(79,110,247,0.08); }}
+div[data-testid="stMetric"]:hover {{ box-shadow: 0 4px 16px rgba(37,99,235,0.08); }}
 div[data-testid="stMetricLabel"] {{ font-weight: 600; font-size: 12.5px; color: {t['text_soft']} !important; justify-content: center; }}
 div[data-testid="stMetricLabel"] p {{ color: {t['text_soft']} !important; }}
 div[data-testid="stMetricValue"] {{ color: {t['text']} !important; font-weight: 900; font-size: 2rem !important; justify-content: center; }}
 div[data-testid="stMetricValue"] > div {{ color: {t['text']} !important; }}
 div[data-testid="stMetricDelta"] {{ justify-content: center; }}
+
 .stMarkdown {{ color: {t['text']} !important; }}
 .stMarkdown .stCaptionContainer, .stMarkdown small, .stMarkdown caption {{ color: {t['text_soft']} !important; }}
 [data-testid="stCaptionContainer"] {{ color: {t['text_soft']} !important; }}
 [data-testid="stCaptionContainer"] p {{ color: {t['text_soft']} !important; }}
 
 input, textarea, .stTextInput > div > div > input {{
-    color: {t['text']} !important;
-    background-color: {t['bg_card']} !important;
+    color: {t['text']} !important; background-color: {t['bg_card']} !important;
     border-color: {t['border']} !important;
 }}
-.stSelectbox div[data-baseweb="select"] > div {{
-    background-color: {t['bg_card']} !important;
-    border-color: {t['border']} !important;
-}}
-.stMultiSelect div[data-baseweb="select"] > div {{
-    background-color: {t['bg_card']} !important;
-    border-color: {t['border']} !important;
+.stSelectbox div[data-baseweb="select"] > div, .stMultiSelect div[data-baseweb="select"] > div {{
+    background-color: {t['bg_card']} !important; border-color: {t['border']} !important;
 }}
 
+/* ── TYPOGRAPHY ── */
 .page-eyebrow {{ font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: {t['primary']}; margin-bottom: 4px; }}
-.page-title {{ font-size: 30px; font-weight: 900; line-height: 1.15; margin: 0; }}
+.page-title {{ font-size: 30px; font-weight: 900; line-height: 1.15; margin: 0; color: {t['text']}; }}
 .page-subtitle {{ font-size: 14px; color: {t['text_soft']}; margin-top: 4px; }}
 
 .section-label {{ font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: {t['primary']}; margin-bottom: 2px; }}
-.section-title {{ font-size: 17px; font-weight: 800; margin: 0; }}
+.section-title {{ font-size: 17px; font-weight: 800; margin: 0; color: {t['text']}; }}
 .section-desc {{ font-size: 12.5px; color: {t['text_soft']}; margin-bottom: 12px; }}
 
 .stat-card {{
@@ -76,15 +115,15 @@ input, textarea, .stTextInput > div > div > input {{
     display: flex; flex-direction: column; justify-content: center; min-height: 160px;
     transition: box-shadow 0.2s ease;
 }}
-.stat-card:hover {{ box-shadow: 0 4px 16px rgba(79,110,247,0.10); }}
+.stat-card:hover {{ box-shadow: 0 4px 16px rgba(37,99,235,0.10); }}
 .stat-card-label {{ font-size: 12.5px; font-weight: 600; color: {t['text_soft']}; margin-bottom: 6px; }}
-.stat-card-value {{ font-size: 1.9rem; font-weight: 900; line-height: 1.25; }}
+.stat-card-value {{ font-size: 1.9rem; font-weight: 900; line-height: 1.25; color: {t['text']}; }}
 .stat-card-delta {{
     display: inline-flex; align-items: center; gap: 4px; align-self: center;
     margin-top: 8px; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 6px;
 }}
-.stat-card-delta--up::before {{ content: '\u25B2'; font-size: 10px; }}
-.stat-card-delta--down::before {{ content: '\u25BC'; font-size: 10px; }}
+.stat-card-delta--up::before {{ content: '\\25B2'; font-size: 10px; }}
+.stat-card-delta--down::before {{ content: '\\25BC'; font-size: 10px; }}
 
 .note-box, .warning-box, .info-box, .muted-box {{
     border-radius: 10px; padding: 11px 15px; font-size: 13px; margin: 4px 0 14px 0; line-height: 1.5; color: {t['text']} !important;
@@ -98,9 +137,9 @@ input, textarea, .stTextInput > div > div > input {{
     display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 999px; color: #fff;
 }}
 .badge {{ display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; padding: 3px 10px; border-radius: 999px; }}
-.badge--baik {{ background: rgba(44,123,182,0.12); color: {t['iku_baik']}; border: 1px solid rgba(44,123,182,0.25); }}
-.badge--sedang {{ background: rgba(253,174,97,0.12); color: {t['iku_sedang']}; border: 1px solid rgba(253,174,97,0.25); }}
-.badge--kurang {{ background: rgba(215,25,28,0.12); color: {t['iku_kurang']}; border: 1px solid rgba(215,25,28,0.25); }}
+.badge--baik {{ background: rgba(37,99,235,0.10); color: {t['iku_baik']}; border: 1px solid rgba(37,99,235,0.25); }}
+.badge--sedang {{ background: rgba(245,158,11,0.10); color: {t['iku_sedang']}; border: 1px solid rgba(245,158,11,0.25); }}
+.badge--kurang {{ background: rgba(220,38,38,0.10); color: {t['iku_kurang']}; border: 1px solid rgba(220,38,38,0.25); }}
 
 .table-caption {{ font-size: 13px; font-weight: 700; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }}
 .table-caption .dot {{ width: 7px; height: 7px; border-radius: 50%; display: inline-block; background: {t['primary']}; }}
@@ -116,8 +155,8 @@ table.df-table td.align-kanan {{ text-align: right; font-variant-numeric: tabula
 table.df-table td.align-kiri {{ text-align: left; }}
 table.df-table td.align-tengah {{ text-align: center; }}
 table.df-table tbody tr:last-child td {{ border-bottom: none; }}
-table.df-table tbody tr:nth-child(even) {{ background: rgba(79,110,247,0.03); }}
-table.df-table tbody tr:hover {{ background: rgba(79,110,247,0.06); }}
+table.df-table tbody tr:nth-child(even) {{ background: rgba(37,99,235,0.03); }}
+table.df-table tbody tr:hover {{ background: rgba(37,99,235,0.06); }}
 
 .rekom-grid {{ display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 6px; }}
 .rekom-card {{
@@ -126,7 +165,7 @@ table.df-table tbody tr:hover {{ background: rgba(79,110,247,0.06); }}
     transition: box-shadow 0.2s ease; position: relative; overflow: hidden;
 }}
 .rekom-card::before {{ content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%; border-radius: 4px 0 0 4px; }}
-.rekom-card:hover {{ box-shadow: 0 6px 20px rgba(79,110,247,0.09); }}
+.rekom-card:hover {{ box-shadow: 0 6px 20px rgba(37,99,235,0.09); }}
 .rekom-card-top {{ display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }}
 .rekom-card-glyph {{ display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 8px; font-size: 12px; font-weight: 800; color: #fff; flex-shrink: 0; }}
 .rekom-card-tag {{ font-size: 10px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }}
@@ -140,10 +179,10 @@ table.df-table tbody tr:hover {{ background: rgba(79,110,247,0.06); }}
 .rekom-card--warning .rekom-card-glyph {{ background: rgba(245,158,11,0.15); color: {t['warning']}; }}
 .rekom-card--warning .rekom-card-tag {{ color: {t['warning']}; }}
 .rekom-card--primary {{ border-left-color: {t['primary']}; }} .rekom-card--primary::before {{ background: {t['primary']}; }}
-.rekom-card--primary .rekom-card-glyph {{ background: rgba(79,110,247,0.12); color: {t['primary']}; }}
+.rekom-card--primary .rekom-card-glyph {{ background: rgba(37,99,235,0.12); color: {t['primary']}; }}
 .rekom-card--primary .rekom-card-tag {{ color: {t['primary']}; }}
 .rekom-card--muted {{ border-left-color: {t['text_soft']}; }} .rekom-card--muted::before {{ background: {t['text_soft']}; }}
-.rekom-card--muted .rekom-card-glyph {{ background: rgba(107,114,128,0.12); color: {t['text_soft']}; }}
+.rekom-card--muted .rekom-card-glyph {{ background: rgba(100,116,139,0.12); color: {t['text_soft']}; }}
 .rekom-card--muted .rekom-card-tag {{ color: {t['text_soft']}; }}
 @media (max-width: 900px) {{ .rekom-grid {{ grid-template-columns: 1fr; }} }}
 
@@ -153,18 +192,6 @@ a[data-testid="stPageLink"]:hover {{ opacity: 0.8; }}
 .nav-card-no {{ font-size: 12px; font-weight: 800; color: {t['primary']}; letter-spacing: 0.03em; }}
 .nav-card-title {{ font-size: 15px; font-weight: 700; }}
 
-details.sidebar-header-details {{ padding: 4px 0 16px 0; margin-bottom: 10px; border-bottom: 1px solid {t['border']}; }}
-details.sidebar-header-details summary.sidebar-header-summary {{
-    font-weight: 800; font-size: 16px; line-height: 1.4; cursor: pointer; list-style: none;
-    display: flex; align-items: center; justify-content: space-between;
-}}
-details.sidebar-header-details summary::-webkit-details-marker {{ display: none; }}
-details.sidebar-header-details summary::after {{ content: '\u25BE'; font-size: 13px; font-weight: 700; color: {t['text_soft']}; transition: transform 0.15s ease; }}
-details.sidebar-header-details[open] summary::after {{ transform: rotate(180deg); }}
-details.sidebar-header-details .sidebar-header-body {{ margin-top: 10px; font-size: 12px; color: {t['text_soft']}; line-height: 1.55; }}
-details.sidebar-header-details .sidebar-header-body p {{ margin: 0 0 6px 0; }}
-details.sidebar-header-details .sidebar-header-body strong {{ color: {t['text']}; }}
-
 div[data-testid="stDownloadButton"] > button {{
     border-radius: 8px; border: 1px solid {t['border']}; color: {t['text_soft']};
     font-weight: 600; font-size: 12px; padding: 4px 12px; background: {t['bg_card']};
@@ -172,26 +199,16 @@ div[data-testid="stDownloadButton"] > button {{
 div[data-testid="stDownloadButton"] > button:hover {{ border-color: {t['primary']}; color: {t['primary']}; }}
 
 @media (max-width: 768px) {{
-    div[data-testid="stHorizontalBlock"] {{
-        flex-wrap: wrap !important;
-    }}
-    div[data-testid="stHorizontalBlock"] > div[data-testid="column"] {{
-        min-width: 50% !important;
-        flex: 0 0 50% !important;
-    }}
-    .df-table-wrap {{
-        -webkit-overflow-scrolling: touch;
-    }}
+    section[data-testid="stSidebar"] a {{ padding: 4px 8px !important; font-size: 11px !important; }}
+    div[data-testid="stHorizontalBlock"] {{ flex-wrap: wrap !important; }}
+    div[data-testid="stHorizontalBlock"] > div[data-testid="column"] {{ min-width: 50% !important; flex: 0 0 50% !important; }}
+    .df-table-wrap {{ -webkit-overflow-scrolling: touch; }}
 }}
 @media (max-width: 480px) {{
-    div[data-testid="stHorizontalBlock"] > div[data-testid="column"] {{
-        min-width: 100% !important;
-        flex: 0 0 100% !important;
-    }}
+    div[data-testid="stHorizontalBlock"] > div[data-testid="column"] {{ min-width: 100% !important; flex: 0 0 100% !important; }}
 }}
 </style>""", unsafe_allow_html=True)
 
-# ============================================================
 def page_header(eyebrow: str, title: str, subtitle: str = ""):
     st.markdown(f"""<div class="page-eyebrow">{eyebrow}</div><p class="page-title">{title}</p><div class="page-subtitle">{subtitle}</div>""", unsafe_allow_html=True)
     st.markdown("")

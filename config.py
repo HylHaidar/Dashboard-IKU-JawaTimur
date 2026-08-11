@@ -14,18 +14,19 @@ SUMBER_KENDARAAN = "BPS Jawa Timur \u2014 Jumlah Kendaraan Bermotor per Kabupate
 TANGGAL_UPDATE_DASHBOARD = "Juli 2026"
 
 LIGHT = dict(
-    bg="#F5F6FA", bg_card="#FFFFFF", border="#E2E6EE", text="#1A1D2E", text_soft="#6B7280",
-    primary="#4F6EF7", primary_light="#EEF0FF", accent="#0EA5E9", success="#10B981",
+    bg="#F8FAFC", bg_card="#FFFFFF", border="#E2E8F0", text="#0F172A", text_soft="#64748B",
+    primary="#2563EB", primary_light="#EFF6FF", accent="#0EA5E9", success="#10B981",
     warning="#F59E0B", danger="#EF4444",
-    iku_baik="#2C7BB6", iku_sedang="#FDAE61", iku_kurang="#D7191C",
-    note_bg="#FFF9EB", note_border="#FCD34D",
+    iku_baik="#2563EB", iku_sedang="#F59E0B", iku_kurang="#DC2626",
+    note_bg="#FFFBEB", note_border="#FDE68A",
     warn_bg="#FEF2F2", warn_border="#FECACA",
-    info_bg="#EFF4FF", info_border="#BFDBFE",
-    muted_bg="#F3F4F6", muted_border="#D1D5DB",
-    caption_color="#6B7280",
+    info_bg="#EFF6FF", info_border="#BFDBFE",
+    muted_bg="#F8FAFC", muted_border="#E2E8F0",
+    caption_color="#64748B",
+    nav_bg="#1E3A5F", nav_text="#FFFFFF", nav_hover="#2A4D7F", nav_active="#2563EB",
 )
 
-KATEGORI_IKU_WARNA = {"Baik": "#2C7BB6", "Sedang": "#FDAE61", "Kurang": "#D7191C"}
+KATEGORI_IKU_WARNA = {"Baik": "#2563EB", "Sedang": "#F59E0B", "Kurang": "#DC2626"}
 
 CHOROPLETH_SCALE = "RdYlBu"
 
