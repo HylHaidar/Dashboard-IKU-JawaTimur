@@ -80,58 +80,49 @@ st.plotly_chart(fig_tren, width="stretch", config=utils.config.plotly_config("ba
 
 st.markdown("")
 
-# --- Kepadatan & Curah Hujan ---
-utils.section_label("Pelengkap", "Kepadatan & Curah Hujan")
+# --- Kepadatan, Curah Hujan & Kendaraan ---
+utils.section_label("Pelengkap", "Kepadatan, Curah Hujan & Kendaraan")
 ada_kepadatan = df["kepadatan_penduduk"].notna().any()
 ada_curah = df["curah_hujan_mm"].notna().any()
+ada_kendaraan = df["kendaraan_2025"].notna().any()
 
-if ada_kepadatan or ada_curah:
-    cp, cc = st.columns(2)
-    with cp:
-        if ada_kepadatan:
-            fig_k = go.Figure(go.Bar(
-                x=df["nama_kabupaten_kota"].str.title(),
-                y=df["kepadatan_penduduk"],
-                marker_color=t["primary"],
-                text=[f"{v:,.0f}" if pd.notna(v) else "\u2014" for v in df["kepadatan_penduduk"]],
-                textposition="outside",
-            ))
-            fig_k.update_layout(
-                title="Kepadatan (jiwa/km\u00b2)", height=260, margin=dict(t=30, l=10, r=10, b=10),
-                font_family="Inter", font_color=t["text"],
-                paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
-                yaxis=dict(gridcolor=t["border"]), xaxis=dict(gridcolor=t["border"]),
+def bar_fig(x_vals, y_vals, title, color, y_label=""):
+    fig = go.Figure(go.Bar(
+        x=x_vals, y=y_vals, marker_color=color,
+        text=[f"{v:,.0f}" if pd.notna(v) else "\u2014" for v in y_vals],
+        textposition="outside",
+    ))
+    fig.update_layout(title=title, height=260, margin=dict(t=30, l=10, r=10, b=10),
+                      font_family="Inter", font_color=t["text"],
+                      paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
+                      yaxis=dict(gridcolor=t["border"]), xaxis=dict(gridcolor=t["border"]))
+    return fig
+
+names = df["nama_kabupaten_kota"].str.title()
+cols_list = []
+if ada_kepadatan: cols_list.append(("kepadatan_penduduk", "Kepadatan (jiwa/km\u00b2)", t["primary"]))
+if ada_curah: cols_list.append(("curah_hujan_mm", "Curah Hujan (mm)", t["accent"]))
+if ada_kendaraan: cols_list.append(("kendaraan_2025", "Kendaraan 2025", t["success"]))
+
+if cols_list:
+    ncols = min(len(cols_list), 3)
+    columns = st.columns(ncols)
+    for i, (col_name, title, color) in enumerate(cols_list):
+        with columns[i]:
+            st.plotly_chart(
+                bar_fig(names, df[col_name], title, color),
+                width="stretch", config=utils.config.plotly_config(f"banding_{col_name}")
             )
-            st.plotly_chart(fig_k, width="stretch", config=utils.config.plotly_config("banding_kepadatan"))
-        else:
-            st.markdown('<div class="muted-box">Data kepadatan tidak tersedia untuk wilayah terpilih.</div>', unsafe_allow_html=True)
-    with cc:
-        if ada_curah:
-            fig_c = go.Figure(go.Bar(
-                x=df["nama_kabupaten_kota"].str.title(),
-                y=df["curah_hujan_mm"],
-                marker_color=t["accent"],
-                text=[f"{v:,.0f}" if pd.notna(v) else "\u2014" for v in df["curah_hujan_mm"]],
-                textposition="outside",
-            ))
-            fig_c.update_layout(
-                title="Curah Hujan (mm)", height=260, margin=dict(t=30, l=10, r=10, b=10),
-                font_family="Inter", font_color=t["text"],
-                paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
-                yaxis=dict(gridcolor=t["border"]), xaxis=dict(gridcolor=t["border"]),
-            )
-            st.plotly_chart(fig_c, width="stretch", config=utils.config.plotly_config("banding_curah"))
-        else:
-            st.markdown('<div class="muted-box">Data curah hujan tidak tersedia untuk wilayah terpilih.</div>', unsafe_allow_html=True)
 else:
-    st.markdown('<div class="muted-box">Data kepadatan penduduk & curah hujan tidak tersedia untuk wilayah yang dipilih.</div>', unsafe_allow_html=True)
+    st.markdown('<div class="muted-box">Data pelengkap tidak tersedia untuk wilayah yang dipilih.</div>', unsafe_allow_html=True)
 
 st.markdown("")
 
 # --- Tabel ringkasan ---
 utils.section_label("Detail", "Data Lengkap Wilayah Terpilih")
 kolom_banding = ["nama_kabupaten_kota", "iku_2023", "iku_2024", "iku_2025",
-                 "kategori_iku_2025", "kepadatan_penduduk", "curah_hujan_mm"]
+                 "kategori_iku_2025", "kepadatan_penduduk", "curah_hujan_mm",
+                 "kendaraan_2023", "kendaraan_2024", "kendaraan_2025"]
 tb = df[kolom_banding].copy()
 tb["nama_kabupaten_kota"] = tb["nama_kabupaten_kota"].str.title()
 utils.tabel_rapi(tb, height=220)

@@ -1,9 +1,14 @@
 {
   "korelasi": {
     "2023": {
+      "kendaraan_bermotor": {
+        "r": -0.6382303622319023,
+        "p": 0.00011199608731920105,
+        "signif": "True"
+      },
       "kepadatan_penduduk": {
-        "r": -0.5824879917004695,
-        "p": 0.0005857903395865733,
+        "r": -0.422287636630406,
+        "p": 0.017958170831340974,
         "signif": "True"
       },
       "curah_hujan_mm": {
@@ -13,9 +18,14 @@
       }
     },
     "2024": {
+      "kendaraan_bermotor": {
+        "r": -0.26065326285886636,
+        "p": 0.15670648272182702,
+        "signif": "False"
+      },
       "kepadatan_penduduk": {
-        "r": -0.23538840120521554,
-        "p": 0.20240455763463394,
+        "r": -0.18803461027446222,
+        "p": 0.311068836693283,
         "signif": "False"
       },
       "curah_hujan_mm": {
@@ -25,9 +35,14 @@
       }
     },
     "2025": {
+      "kendaraan_bermotor": {
+        "r": -0.2594612407942063,
+        "p": 0.15867946931489008,
+        "signif": "False"
+      },
       "kepadatan_penduduk": {
-        "r": -0.3925460463013753,
-        "p": 0.02893904905273694,
+        "r": -0.3642834663490067,
+        "p": 0.043933836323715864,
         "signif": "True"
       },
       "curah_hujan_mm": {
@@ -39,42 +54,40 @@
   },
   "regresi": {
     "2023": {
-      "r_squared": 0.340264867468823,
-      "adj_r_squared": 0.29314092943088177,
+      "r_squared": 0.4433388643559447,
+      "adj_r_squared": 0.3814876270621608,
       "n_obs": 31,
-      "coef_kepadatan": -0.0015339401129107763,
-      "p_kepadatan": 0.0007829167432493771,
-      "coef_curah_hujan": -0.004533380191844554,
-      "p_curah_hujan": 0.840470220775796
+      "coef_kendaraan": -4.11232295171662e-06,
+      "p_kendaraan": 0.001313298337154425,
+      "coef_kepadatan": -0.0003848148425400263,
+      "p_kepadatan": 0.20767071444938393,
+      "coef_curah_hujan": -0.0018052789401552466,
+      "p_curah_hujan": 0.932381459258193
     },
     "2024": {
-      "r_squared": 0.06694962114254466,
-      "adj_r_squared": 0.00030316550986930757,
+      "r_squared": 0.08656887355224807,
+      "adj_r_squared": -0.014923473830835476,
       "n_obs": 31,
-      "coef_kepadatan": -0.0006602938104035162,
-      "p_kepadatan": 0.22578009122623902,
-      "coef_curah_hujan": -0.01718977954933387,
-      "p_curah_hujan": 0.5608973356345066
+      "coef_kendaraan": -1.7324052721674925e-06,
+      "p_kendaraan": 0.27602523307454485,
+      "coef_kepadatan": -0.00018455445523050083,
+      "p_kepadatan": 0.6626678838500384,
+      "coef_curah_hujan": -0.01560072951540063,
+      "p_curah_hujan": 0.6039328746190463
     },
     "2025": {
-      "r_squared": 0.1633648564349306,
-      "adj_r_squared": 0.10360520332313994,
+      "r_squared": 0.15479362303333077,
+      "adj_r_squared": 0.06088180337036753,
       "n_obs": 31,
-      "coef_kepadatan": -0.0008697114237987656,
-      "p_kepadatan": 0.034731347560384894,
-      "coef_curah_hujan": -0.011960169956995406,
-      "p_curah_hujan": 0.5819068608143465
+      "coef_kendaraan": -8.464077347137815e-07,
+      "p_kendaraan": 0.46452597557338693,
+      "coef_kepadatan": -0.00048350007532745563,
+      "p_kepadatan": 0.13349064237724348,
+      "coef_curah_hujan": -0.00877121022399312,
+      "p_curah_hujan": 0.6957827671480858
     }
   },
-  "kabupaten_tanpa_kepadatan": [
-    "KABUPATEN BLITAR",
-    "KABUPATEN KEDIRI",
-    "KABUPATEN MADIUN",
-    "KABUPATEN MALANG",
-    "KABUPATEN MOJOKERTO",
-    "KABUPATEN PASURUAN",
-    "KABUPATEN PROBOLINGGO"
-  ],
+  "kabupaten_tanpa_kepadatan": [],
   "kabupaten_tanpa_curah_hujan": [
     "KABUPATEN BLITAR",
     "KABUPATEN KEDIRI",
@@ -84,5 +97,6 @@
     "KABUPATEN PASURUAN",
     "KABUPATEN PROBOLINGGO"
   ],
-  "periode_kepadatan": "2025-S1"
+  "kabupaten_tanpa_kendaraan": [],
+  "periode_kepadatan": "2025 (Final - 38 kab/kota)"
 }

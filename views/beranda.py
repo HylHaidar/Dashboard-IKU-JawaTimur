@@ -35,7 +35,7 @@ with c4:
         f'</div></div>',
         unsafe_allow_html=True,
     )
-st.caption(f"Sumber: DLH Provinsi Jawa Timur")
+st.caption("Sumber: DLH, DP3AK, BPS, PU SDA Provinsi Jawa Timur")
 
 st.markdown("")
 

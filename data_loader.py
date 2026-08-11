@@ -7,7 +7,7 @@ def load_geojson() -> dict:
 @st.cache_data(show_spinner=False)
 def load_master() -> pd.DataFrame:
     df = pd.read_csv(config.DATA_DIR / "iku_master.csv")
-    for c in ["iku_2023","iku_2024","iku_2025","kepadatan_penduduk","curah_hujan_mm","cluster","cluster_2023","cluster_2024","cluster_2025"]:
+    for c in ["iku_2023","iku_2024","iku_2025","kepadatan_penduduk","curah_hujan_mm","cluster","cluster_2023","cluster_2024","cluster_2025","kendaraan_2023","kendaraan_2024","kendaraan_2025"]:
         if c in df.columns: df[c] = pd.to_numeric(df[c], errors="coerce")
     return df
 

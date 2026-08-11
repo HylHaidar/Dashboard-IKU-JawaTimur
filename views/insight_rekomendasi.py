@@ -19,6 +19,8 @@ rata_25 = master["iku_2025"].mean()
 corr_25 = stat.get("korelasi",{}).get("2025",{})
 corr_p = corr_25.get("kepadatan_penduduk",{})
 corr_h = corr_25.get("curah_hujan_mm",{})
+corr_k = corr_25.get("kendaraan_bermotor",{})
+hilang_curah = stat.get("kabupaten_tanpa_curah_hujan", [])
 
 with st.container(border=True):
     utils.section_label("Temuan Utama", "Insight dari Analisis IKU")
@@ -34,9 +36,12 @@ with st.container(border=True):
         dict(tag="Korelasi",warna="primary",glyph="\u221d",
              judul=f"Curah hujan & IKU: r={corr_h.get('r',0):.3f}",
              isi="Hubungan curah hujan\u2013IKU belum kuat. Perlu data resolusi lebih tinggi untuk konfirmasi efek washout."),
+        dict(tag="Korelasi",warna="primary",glyph="\u221d",
+             judul=f"Kendaraan bermotor & IKU: r={corr_k.get('r',0):.3f}",
+             isi="Jumlah kendaraan bermotor berkorelasi negatif dengan IKU \u2014 semakin banyak kendaraan, kualitas udara cenderung menurun."),
         dict(tag="Data",warna="muted",glyph="\u2026",
-             judul="Data pelengkap hanya 31/38 kab/kota",
-             isi="7 kabupaten (Blitar, Kediri, Madiun, Malang, Mojokerto, Pasuruan, Probolinggo) belum tersedia kepadatan & curah hujan dari DP3AK/PU SDA."),
+             judul=f"Data curah hujan {len(hilang_curah)} kab/kota belum lengkap",
+             isi=f"Curah hujan dari PU SDA belum tersedia untuk {', '.join([x.title() for x in hilang_curah])}. Kepadatan penduduk dan kendaraan bermotor sudah lengkap 38/38 kab/kota."),
     ]
     kartu = "".join(
         f'<div class="rekom-card rekom-card--{r["warna"]}">'
@@ -55,9 +60,9 @@ with st.container(border=True):
         dict(tag="DLH",warna="danger",glyph="D",judul="Dinas Lingkungan Hidup",
              isi="Pemantauan intensif 5 wilayah IKU terendah. Tinjau ulang izin emisi industri di zona merah. Tambah stasiun pemantau di kota padat."),
         dict(tag="DP3AK",warna="warning",glyph="P",judul="DP3AK",
-             isi="Lengkapi data kepadatan penduduk 7 kabupaten: Blitar, Kediri, Madiun, Malang, Mojokerto, Pasuruan, Probolinggo."),
+             isi="Data kepadatan penduduk kini sudah lengkap 38/38 kab/kota. Lanjutkan pembaruan berkala setiap semester."),
         dict(tag="PU SDA",warna="primary",glyph="A",judul="PU Sumber Daya Air / BPBD",
-             isi="Dokumentasikan data curah hujan 7 kabupaten. Pola hujan berguna untuk mitigasi kualitas udara musiman."),
+             isi=f"Dokumentasikan data curah hujan {len(hilang_curah)} kabupaten: {', '.join([x.title() for x in hilang_curah])}. Pola hujan berguna untuk mitigasi kualitas udara musiman."),
         dict(tag="Bappeda",warna="muted",glyph="B",judul="Bappeda & Dishub",
              isi="Integrasikan IKU ke tata ruang. Wilayah padat+IKU rendah perlu transportasi publik, pengendalian emisi, dan RTH."),
     ]
