@@ -32,7 +32,7 @@ def donut_chart(value, max_val, color, label, sublabel=""):
             "borderwidth": 0,
             "steps": [{"range": [0, max_val], "color": t["ring_track"]}],
         },
-        title={"text": "", "font": {"size": 0}},
+        title={"text": ""},
         domain={"x": [0, 1], "y": [0, 1]},
     ))
     fig.update_layout(
