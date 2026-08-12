@@ -11,7 +11,7 @@ st.markdown("<div style='margin-top: 36px;'></div>", unsafe_allow_html=True)
 utils.page_header("Analisis Faktor", "Korelasi IKU dengan Kepadatan, Curah Hujan & Kendaraan",
                   "Menguji hubungan IKU terhadap tiga variabel: kepadatan penduduk, curah hujan, dan jumlah kendaraan bermotor.")
 
-thn = st.selectbox("Pilih Tahun", [2025,2024,2023], index=0, key="korelasi_thn")
+thn = st.radio("Pilih Tahun", [2025, 2024, 2023], index=0, horizontal=True, key="korelasi_thn")
 ci = f"iku_{thn}"
 ck = f"kendaraan_{thn}"
 ts = str(thn)

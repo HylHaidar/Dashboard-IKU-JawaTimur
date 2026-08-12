@@ -198,6 +198,43 @@ div[data-testid="stDownloadButton"] > button {{
 }}
 div[data-testid="stDownloadButton"] > button:hover {{ border-color: {t['primary']}; color: {t['primary']}; }}
 
+/* ── INFO-ROW (panel ringkasan) ── */
+.info-row {{
+    display: flex; align-items: center; gap: 12px; padding: 10px 0;
+    border-bottom: 1px solid {t['border']};
+}}
+.info-row:last-child {{ border-bottom: none; }}
+.info-row-icon {{
+    width: 36px; height: 36px; border-radius: 10px; background: {t['info_icon_bg']};
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; color: {t['info_icon_fg']}; flex-shrink: 0;
+}}
+.info-row-body {{ flex: 1; }}
+.info-row-label {{ font-size: 11px; font-weight: 600; color: {t['text_soft']}; text-transform: uppercase; letter-spacing: 0.05em; }}
+.info-row-value {{ font-size: 16px; font-weight: 700; color: {t['text']}; }}
+
+/* ── STATUS BADGES (MET / NOT MET) ── */
+.status-badge {{
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 6px;
+}}
+.status-badge--met {{ background: rgba(16,185,129,0.10); color: #059669; border: 1px solid rgba(16,185,129,0.25); }}
+.status-badge--notmet {{ background: rgba(239,68,68,0.10); color: #DC2626; border: 1px solid rgba(239,68,68,0.25); }}
+.status-badge--met::before {{ content: '\\2713'; font-size: 10px; }}
+.status-badge--notmet::before {{ content: '\\2717'; font-size: 10px; }}
+
+/* ── KPI RING CONTAINER ── */
+.kpi-ring {{ text-align: center; padding: 8px 0; }}
+.kpi-ring-label {{ font-size: 11px; font-weight: 700; color: {t['text_soft']}; text-transform: uppercase; letter-spacing: 0.05em; margin-top: -6px; }}
+
+/* ── SUMMARY PANEL CARD ── */
+.summary-panel {{
+    background: {t['bg_card']}; border: 1px solid {t['border']}; border-radius: 16px;
+    padding: 20px 22px; box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}}
+.summary-panel-title {{ font-size: 16px; font-weight: 800; color: {t['text']}; margin-bottom: 4px; }}
+.summary-panel-subtitle {{ font-size: 12px; color: {t['text_soft']}; margin-bottom: 14px; }}
+
 @media (max-width: 768px) {{
     section[data-testid="stSidebar"] a {{ padding: 4px 8px !important; font-size: 11px !important; }}
     div[data-testid="stHorizontalBlock"] {{ flex-wrap: wrap !important; }}

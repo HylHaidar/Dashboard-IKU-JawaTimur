@@ -26,9 +26,56 @@ df = df.set_index("nama_kabupaten_kota").reindex(selected_upper).reset_index()
 
 st.markdown("")
 
-# --- Metric Cards IKU per tahun ---
-utils.section_label("Ringkasan", "IKU per Wilayah")
 thns = [2023, 2024, 2025]
+
+# --- TABS PER WILAYAH ---
+if len(terpilih) >= 2:
+    tab_labels = [x.title() for x in terpilih]
+    tabs = st.tabs(tab_labels)
+    for idx, tab in enumerate(tabs):
+        with tab:
+            row = df.iloc[idx]
+            nama = row["nama_kabupaten_kota"].title()
+            mc1, mc2, mc3 = st.columns(3)
+            for j, thn in enumerate(thns):
+                ci = f"iku_{thn}"
+                ck = f"kategori_iku_{thn}"
+                val = row[ci]
+                kat = row.get(ck, "")
+                warna = iku_colors.get(kat, t["text"])
+                with [mc1, mc2, mc3][j]:
+                    utils.stat_card(f"IKU {thn}", f"{val:.2f}", delta=kat, warna=warna)
+            st.markdown("")
+
+            # Info panel kanan-style per wilayah
+            kpadat = row["kepadatan_penduduk"]
+            chujan = row["curah_hujan_mm"]
+            kend25 = row.get("kendaraan_2025", None)
+            status_kepadatan = "met" if pd.notna(kpadat) else "notmet"
+            status_curah = "met" if pd.notna(chujan) else "notmet"
+            status_kendaraan = "met" if pd.notna(kend25) else "notmet"
+
+            st.markdown(f'<div class="summary-panel">'
+                        f'<div class="summary-panel-title">{chr(0x1f4cb)} Status Data</div>'
+                        f'<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;">'
+                        f'<span class="status-badge status-badge--{status_kepadatan}">Kepadatan</span>'
+                        f'<span class="status-badge status-badge--{status_curah}">Curah Hujan</span>'
+                        f'<span class="status-badge status-badge--{status_kendaraan}">Kendaraan</span>'
+                        f'</div>'
+                        f'<div class="info-row"><div class="info-row-icon">{chr(0x1f30d)}</div>'
+                        f'<div class="info-row-body"><div class="info-row-label">Kepadatan</div>'
+                        f'<div class="info-row-value">{kpadat:,.0f} jiwa/km\u00b2</div></div></div>' if pd.notna(kpadat) else ''
+                        f'<div class="info-row"><div class="info-row-icon">{chr(0x1f4a7)}</div>'
+                        f'<div class="info-row-body"><div class="info-row-label">Curah Hujan</div>'
+                        f'<div class="info-row-value">{chujan:,.0f} mm</div></div></div>' if pd.notna(chujan) else ''
+                        f'<div class="info-row"><div class="info-row-icon">{chr(0x1f699)}</div>'
+                        f'<div class="info-row-body"><div class="info-row-label">Kendaraan 2025</div>'
+                        f'<div class="info-row-value">{kend25:,.0f}</div></div></div>' if pd.notna(kend25) else ''
+                        f'</div>', unsafe_allow_html=True)
+
+# --- SIDE-BY-SIDE SUMMARY ---
+st.markdown("")
+utils.section_label("Ringkasan", "IKU per Wilayah")
 for i, (_, row) in enumerate(df.iterrows()):
     nama = row["nama_kabupaten_kota"].title()
     cols = st.columns(4)
@@ -46,15 +93,14 @@ for i, (_, row) in enumerate(df.iterrows()):
                 f'<div class="stat-card-label">{thn}</div>'
                 f'<div class="stat-card-value" style="font-size:1.3rem;color:{warna};">{val:.2f}</div>'
                 f'<div style="font-size:10px;font-weight:700;color:{warna};">{kat if pd.notna(kat) else "\u2014"}</div>'
-                f'</div>',
-                unsafe_allow_html=True
+                f'</div>', unsafe_allow_html=True
             )
     if i < len(df) - 1:
         st.markdown("<hr style='margin:6px 0;opacity:0.3'>", unsafe_allow_html=True)
 
 st.markdown("")
 
-# --- Mini Line Chart Tren ---
+# --- Line Chart Tren ---
 utils.section_label("Tren", "IKU 2023\u20132025 per Wilayah")
 fig_tren = go.Figure()
 for _, row in df.iterrows():
@@ -80,13 +126,13 @@ st.plotly_chart(fig_tren, width="stretch", config=utils.config.plotly_config("ba
 
 st.markdown("")
 
-# --- Kepadatan, Curah Hujan & Kendaraan ---
+# --- Bar Charts ---
 utils.section_label("Pelengkap", "Kepadatan, Curah Hujan & Kendaraan")
 ada_kepadatan = df["kepadatan_penduduk"].notna().any()
 ada_curah = df["curah_hujan_mm"].notna().any()
 ada_kendaraan = df["kendaraan_2025"].notna().any()
 
-def bar_fig(x_vals, y_vals, title, color, y_label=""):
+def bar_fig(x_vals, y_vals, title, color):
     fig = go.Figure(go.Bar(
         x=x_vals, y=y_vals, marker_color=color,
         text=[f"{v:,.0f}" if pd.notna(v) else "\u2014" for v in y_vals],
@@ -118,7 +164,7 @@ else:
 
 st.markdown("")
 
-# --- Tabel ringkasan ---
+# --- Tabel ---
 utils.section_label("Detail", "Data Lengkap Wilayah Terpilih")
 kolom_banding = ["nama_kabupaten_kota", "iku_2023", "iku_2024", "iku_2025",
                  "kategori_iku_2025", "kepadatan_penduduk", "curah_hujan_mm",

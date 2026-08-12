@@ -12,7 +12,7 @@ st.markdown("<div style='margin-top: 36px;'></div>", unsafe_allow_html=True)
 utils.page_header("Eksplorasi Spasial", "Peta & Sebaran IKU",
                   "Peta interaktif dengan kategori IKU dan ranking lengkap 38 kab/kota.")
 
-thn = st.selectbox("Pilih Tahun", [2025,2024,2023], index=0, key="peta_thn")
+thn = st.radio("Pilih Tahun", [2025, 2024, 2023], index=0, horizontal=True, key="peta_thn")
 ci, ck = f"iku_{thn}", f"kategori_iku_{thn}"
 
 with st.container(border=True):

@@ -24,6 +24,8 @@ LIGHT = dict(
     muted_bg="#F8FAFC", muted_border="#E2E8F0",
     caption_color="#64748B",
     nav_bg="#1E3A5F", nav_text="#FFFFFF", nav_hover="#2A4D7F", nav_active="#2563EB",
+    ring_bg="#F1F5F9", ring_track="#E2E8F0",
+    info_icon_bg="#F1F5F9", info_icon_fg="#64748B",
 )
 
 KATEGORI_IKU_WARNA = {"Baik": "#2563EB", "Sedang": "#F59E0B", "Kurang": "#DC2626"}
